@@ -1,0 +1,27 @@
+query ListBooks @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  books {
+    id
+    title
+    author
+    genre
+    publicationYear
+  }
+}
+
+query GetBookById($bookId: ID!) @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  book(key: {id: $bookId}) {
+    id
+    title
+    author
+    genre
+    publicationYear
+  }
+}
+
+mutation CreateBook($title: String!, $author: String!, $genre: String!, $publicationYear: Int!) @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  book_insert(data: {title: $title, author: $author, genre: $genre, publicationYear: $publicationYear})
+}
+
+mutation UpdateBook($bookId: ID!, $title: String, $author: String, $genre: String, $publicationYear: Int) @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  book_update(key: {id: $bookId}, data: {title: $title, author: $author, genre: $genre, publicationYear: $publicationYear})
+}

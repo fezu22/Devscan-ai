@@ -1,0 +1,37 @@
+mutation CreateSeedData @transaction @auth(level: USER, insecureReason: "This mutation is used for initial data seeding and requires user authentication for security.") {
+  category_insertMany(data: [
+    {
+      id: "cat_001",
+      name: "Electronics",
+      description: "Devices and gadgets"
+    },
+    {
+      id: "cat_002",
+      name: "Books",
+      description: "Printed and digital literature"
+    }
+  ])
+  product_insertMany(data: [
+    {
+      id: "prod_001",
+      name: "Smartphone X",
+      description: "Latest model smartphone",
+      price: 699.99,
+      category: "cat_001"
+    },
+    {
+      id: "prod_002",
+      name: "Fantasy Novel",
+      description: "An epic fantasy adventure",
+      price: 15.00,
+      category: "cat_002"
+    },
+    {
+      id: "prod_003",
+      name: "Wireless Headphones",
+      description: "Noise-cancelling headphones",
+      price: 199.99,
+      category: "cat_001"
+    }
+  ])
+}
